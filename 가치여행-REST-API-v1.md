@@ -1,4 +1,4 @@
-*(목차 제공 예정)*
+_(목차 제공 예정)_
 
 # Resources
 
@@ -17,12 +17,13 @@
 
 ## User
 
-| Path            | Type     | Description            | Constraints         | Optional |
-| --------------- | -------- | ---------------------- | ------------------- | -------- |
-| id              | Int      | 사용자 아이디          |                     | false    |
-| name            | String   | 사용자 이름            | 길이는 0이상 63이하 | false    |
-| tags            | [String] | 사용자 해시태그        |                     | false    |
-| profileImageUri | String   | 프로필 이미지 요청 uri |                     | true     |
+| Path       | Type     | Description            | Constraints         | Optional |
+| ---------- | -------- | ---------------------- | ------------------- | -------- |
+| id         | Int      | 사용자 아이디          |                     | false    |
+| username   | String   | 사용자 이름            | 길이는 0이상 63이하 | false    |
+| pictureUri | String   | 프로필 이미지 요청 uri |                     | true     |
+| location   | [String] | 사용자 해시태그        |                     | false    |
+| tags       | [String] | 사용자 해시태그        |                     | false    |
 
 ## SimpleNotice
 
@@ -524,21 +525,21 @@ Content-Type application/json
 [
   {
     id: 257,
-    name: "김예지"
+    username: "김예지"
     tags: ["태그1", "태그2"],
-    profileImageUri: "https://s3.aws.wt/users/257/profile.png"
+    pictureUri: "https://s3.aws.wt/users/257/profile.png"
   },
   {
     id: 121,
-    name: "김정우"
+    username: "김정우"
     tags: [],
-    profileImageUri: "https://s3.aws.wt/users/121/profile.png"
+    pictureUri: "https://s3.aws.wt/users/121/profile.png"
   },
   {
     id: 548,
-    name: "정연희"
+    username: "정연희"
     tags: ["태그1", "태그2", "태그3", "태그4"],
-    profileImageUri: "https://s3.aws.wt/users/548/profile.png"
+    pictureUri: "https://s3.aws.wt/users/548/profile.png"
   },
 ]
 ```
@@ -620,19 +621,19 @@ Content-Type application/json
     id: 257,
     name: "김예지"
     tags: ["태그1", "태그2"],
-    profileImageUri: "https://s3.aws.wt/users/257/profile.png"
+    pictureUri: "https://s3.aws.wt/users/257/profile.png"
   },
   {
     id: 121,
     name: "김정우"
     tags: [],
-    profileImageUri: "https://s3.aws.wt/users/121/profile.png"
+    pictureUri: "https://s3.aws.wt/users/121/profile.png"
   },
   {
     id: 548,
     name: "정연희"
     tags: ["태그1", "태그2", "태그3", "태그4"],
-    profileImageUri: "https://s3.aws.wt/users/548/profile.png"
+    pictureUri: "https://s3.aws.wt/users/548/profile.png"
   },
 ]
 ```
@@ -784,7 +785,7 @@ Content-Type application/json
       id: 257
       name: "김예지"
       tags: ["태그1", "태그2"]
-      profileImageUri: "https://s3.aws.wt/users/257/profile.png"
+      pictureUri: "https://s3.aws.wt/users/257/profile.png"
     },
     title: "준비물 봐라",
     tags: ["준비물", "필독"],
@@ -797,7 +798,7 @@ Content-Type application/json
       id: 257
       name: "김예지"
       tags: ["태그1", "태그2"]
-      profileImageUri: "https://s3.aws.wt/users/257/profile.png"
+      pictureUri: "https://s3.aws.wt/users/257/profile.png"
     },
     title: "버스 시간표",
     tags: ["교통편", "필독"],
@@ -987,7 +988,7 @@ memo: "늦게 자지 말기"
 #### Response
 
 ```
-200 OK
+201 OK
 Content-Type application/json
 
 {
@@ -1004,18 +1005,18 @@ Content-Type application/json
 
 ## Plans
 
-## 1.12 상세 계획 수정
+## 2.1 상세 계획 수정
 
-### 1.12.1 Description
+### 2.1.1 Description
 
 상세 일정을 수정한다.
 수정된 상세 일정을 응답한다.
 
-### 1.12.2 Endpoint
+### 2.1.2 Endpoint
 
 `PUT /api/v1/plans/{id}`
 
-### 1.12.3 API Docs
+### 2.1.3 API Docs
 
 #### Request Documentation
 
@@ -1100,17 +1101,17 @@ Content-Type application/json
 }
 ```
 
-## 1.13 상세 계획 lock / unlock
+## 2.2 상세 계획 lock / unlock
 
-### 1.13.1 Description
+### 2.2.1 Description
 
 특정 상세 일정을 잠근다. 잠긴 상태에서 다른 사용자는 해당 일정의 위치를 변경하거나 내용을 변경할 수 없다.
 
-### 1.13.2 Endpoint
+### 2.2.2 Endpoint
 
 `PATCH /api/v1/plans/{id}/lock`
 
-### 1.13.3 API Docs
+### 2.2.3 API Docs
 
 #### Request Documentation
 
@@ -1166,17 +1167,17 @@ lock=true
 204  OK
 ```
 
-## 1.13 상세 일정 삭제(비활성화)
+## 2.3 상세 일정 삭제(비활성화)
 
-### 1.13.1 Description
+### 2.3.1 Description
 
 특정 일정을 비활성화한다.
 
-### 1.13.2 Endpoint
+### 2.3.2 Endpoint
 
 `PATCH /api/v1/plans/{id}/enabled`
 
-### 1.13.3 API Docs
+### 2.3.3 API Docs
 
 #### Request Documentation
 
@@ -1237,20 +1238,286 @@ enabled=false
 
 ## Notices
 
-`GET /api/v1/notices/{id}`
 특정 공지사항 상세 조회
 
-## Profiles
+## 3.1 공지사항 상세 조회
 
-`GET /api/v1/profiles/{id}`
-특정 유저의 프로필 조회
+### 3.1.1 Description
 
-`GET /api/v1/profiles/me`
-내 프로필 조회
+특정 공지사항을 상세히 조회한다.
 
-`PUT /api/v1/profiles/me`
-내 프로필 수정
+### 3.1.2 Endpoint
+
+`GET /api/v1/notices/{id}`
+
+### 3.1.3 API Docs
+
+#### Request Documentation
+
+**Headers**  
+없음
+
+**Path Parameters**
+
+| Parameter | Description     |
+| --------- | --------------- |
+| id        | 공지사항 아이디 |
+
+**Query Parameters**
+
+**Payload Fields**  
+없음
+
+**Request Examples**
 
 ```
 
+```
+
+#### Response Documentation
+
+**Headers**
+
+| Name         | Description      |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+**Payload Fields**
+없음
+
+#### Request
+
+```
+GET /api/v1/notices/2185
+```
+
+#### Response
+
+```
+200 OK
+Content-Type application/json
+
+{
+  id: 2185
+    author: {
+      id: 257
+      name: "김예지"
+      tags: ["태그1", "태그2"]
+      pictureUri: "https://s3.aws.wt/users/257/profile.png"
+    },
+    title: "준비물 봐라",
+    content: "**중요**\n1. 우산\n2. 비닐장갑"
+    tags: ["준비물", "필독"],
+    created: "2019-10-05T18:43:58.330Z",
+    updated: "2019-10-05T18:43:58.330Z"
+}
+```
+
+## Profiles
+
+## 4.1 유저 프로필 상세 조회
+
+### 4.1.1 Description
+
+특정 유저의 프로필을 상세히 조회한다.
+
+### 4.1.2 Endpoint
+
+`GET /api/v1/profiles/{id}`
+
+### 4.1.3 API Docs
+
+#### Request Documentation
+
+**Headers**  
+없음
+
+**Path Parameters**
+
+| Parameter | Description                    |
+| --------- | ------------------------------ |
+| id        | 조회 대상이 되는 유저의 아이디 |
+
+**Query Parameters**
+
+**Payload Fields**  
+없음
+
+**Request Examples**
+
+```
+
+```
+
+#### Response Documentation
+
+**Headers**
+
+| Name         | Description      |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+**Payload Fields**
+없음
+
+#### Request
+
+```
+GET /api/v1/profiles/257
+```
+
+#### Response
+
+```
+200 OK
+Content-Type application/json
+
+{
+  id: 257
+  username: "김예지",
+  pictureUri: (이미지가 위치한 S3 uri),
+  location: ["OO시", "OO구"],
+  tags: ["태그1", "태그2"]
+}
+```
+
+## 4.2 내 프로필 상세 조회
+
+### 4.2.1 Description
+
+내 프로필을 상세히 조회한다.
+
+### 4.2.2 Endpoint
+
+`GET /api/v1/profiles/me`
+
+### 4.2.3 API Docs
+
+#### Request Documentation
+
+**Headers**  
+없음
+
+**Path Parameters**
+없음
+
+**Query Parameters**
+
+**Payload Fields**  
+없음
+
+**Request Examples**
+
+```
+
+```
+
+#### Response Documentation
+
+**Headers**
+
+| Name         | Description      |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+**Payload Fields**
+없음
+
+#### Request
+
+```
+GET /api/v1/profiles/me
+```
+
+#### Response
+
+```
+200 OK
+Content-Type application/json
+
+{
+  id: 121,
+  username: "김정우"
+  pictureUri: "https://s3.aws.wt/users/121/profile.png"
+  location: ["서울시", "동대문구"],
+  tags: []
+}
+```
+
+## 4.3 내 프로필 상세 조회
+
+### 4.3.1 Description
+
+내 프로필을 상세히 조회한다.
+
+### 4.3.2 Endpoint
+
+`PUT /api/v1/profiles/me`
+
+### 4.3.3 API Docs
+
+#### Request Documentation
+
+**Headers**
+
+| Name         | Description         |
+| ------------ | ------------------- |
+| Content-Type | multipart/form-data |
+
+**Path Parameters**
+없음
+
+**Query Parameters**
+없음
+
+**Payload Fields**
+
+| Path | Type | Description | Constraints | Optional |
+| ---- | ----- | ------------------- | ----------- | -------- |
+| username | String | 원하는 유저네임 | | false |
+| picture | String \| binary | 원하는 프로필 이미지 | null이면 프로필 이미지 삭제. S3주소가 있으면 기존 프로필 유지, 바이너리가 있으면 새로운 프로필 이미지 등록| true |
+| location | [String] | 원하는 위치 | | false |
+| tags | [String] | 원하는 해시태그들 | | false |
+
+**Request Examples**
+
+```
+
+```
+
+#### Response Documentation
+
+**Headers**
+
+| Name         | Description      |
+| ------------ | ---------------- |
+| Content-Type | application/json |
+
+**Payload Fields**
+없음
+
+#### Request
+
+```
+PUT /api/v1/profiles/me
+
+username: "김정우"
+picture: (새 이미지의 binary data)
+location: ["서울시", "강남구"]
+tags: ["새 태그"]
+```
+
+#### Response
+
+```
+200 OK
+Content-Type application/json
+
+{
+  id: 121,
+  username: "김정우"
+  pictureUri: "https://s3.aws.wt/users/121/profile.png"
+  location: ["서울시", "강남구"],
+  tags: ["새 태그"]
+}
 ```
